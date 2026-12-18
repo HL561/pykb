@@ -1,10 +1,9 @@
 @echo off
 rem ============================================================
-rem  kbpy 知识库界面启动器（调试版，保留控制台）
+rem  kbpy GUI launcher (debug, keeps console)
 rem ------------------------------------------------------------
-rem  想看到报错信息、或者排查启动问题时用这个。
-rem  正常使用请用 kbpy_gui.bat（无黑框）。
-rem  手动指定解释器：设环境变量 KBPY_PYTHON=<python.exe 完整路径>。
+rem  Use this to see errors. For normal use, see kbpy_gui.bat.
+rem  Override: set KBPY_PYTHON=<full path to python.exe>
 rem ============================================================
 chcp 936 >nul
 title kbpy GUI (debug)
@@ -14,8 +13,8 @@ set PYTHONIOENCODING=utf-8
 
 call "%~dp0_kbpy_py.bat"
 if errorlevel 1 (
-  echo [错误] 没找到可用的 Python（需含 tkinter）。
-  echo 请安装 Python 3，或设环境变量 KBPY_PYTHON=你的python.exe完整路径。
+  echo [ERROR] No usable Python found ^(tkinter required^).
+  echo Install Python 3, or set KBPY_PYTHON to your python.exe path.
   pause
   exit /b 1
 )
@@ -24,6 +23,6 @@ echo Python: %KBPY_PY%
 "%KBPY_PY%" -m kbpy.gui %*
 if errorlevel 1 (
   echo.
-  echo [退出码 %errorlevel%] 详细日志见 kbpy_gui.log
+  echo [Exit code %errorlevel%] See kbpy_gui.log for details.
   pause
 )
