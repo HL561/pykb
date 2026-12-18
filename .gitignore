@@ -1,0 +1,20 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 索引数据（体积大，不入库）
+kb_data/
+kbpy_data/
+*.db
+*.db-wal
+*.db-shm
+
+# 运行日志与临时文件
+*.log
+*.tmp
+*.tmp.*
+
+# 本地配置（如需提交示例，请用 kb_config.example.json）
+kb_config.json
